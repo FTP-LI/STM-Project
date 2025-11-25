@@ -1,0 +1,21 @@
+1.AT										//测试 AT 启动
+2.AT+RST									//重启模块
+3.AT+CWMODE=1								//设置为Station模式
+4.AT+CWJAP="FTP_DeskTop","12345678"			//连接wifi AP
+5.AT+MQTTUSERCFG=0,1,"Base","32v2JIcbHo","version=2018-10-31&res=products%2F32v2JIcbHo%2Fdevices%2FBase&et=2536414159&method=md5&sign=fR%2Bcilg4vicluSPFd6Uqyg%3D%3D",0,0,""//配置MQTT用户属性
+6.AT+MQTTCONN=0,"mqtts.heclouds.com",1883,1				//链接MQTT域名
+7.AT+MQTTSUB=0,"$sys/32v2JIcbHo/Base/thing/property/post/reply",1		//订阅主题
+8.AT+MQTTPUB=0,"$sys/32v2JIcbHo/Base/thing/property/post","{\"id\":\"123\"\,\"params\":{\"T\":{\"value\":20\}}}",0,0		//发布主题
+
+5.AT+MQTTUSERCFG=0,1,"Base","32v2JIcbHo","version=2018-10-31&res=products%2F32v2JIcbHo%2Fdevices%2FBase&et=2536414159&method=md5&sign=fR%2Bcilg4vicluSPFd6Uqyg%3D%3D",0,0,""//配置MQTT用户属性	1.AT+MQTTUSERCFG=0,1,"Base","32v2JIcbHo","version=2018-10-31&res=products%2F32v2JIcbHo%2Fdevices%2FBase&et=2536414159&method=md5&sign=fR%2Bcilg4vicluSPFd6Uqyg%3D%3D",0,0,""
+
+AT+MQTTPUB=0,"$sys/32v2JIcbHo/Base/thing/property/post","{\"id\":\"123\"\,\"params\":{\"T\":{\"value\":25\}}}",0,0
+
+AT+MQTTPUB=0,"$sys/32v2JIcbHo/Base/thing/property/post","{\"id\":\"123\"\,\"params\":{\"T\":{\"value\":25\},\"S\":{\"value\":26\},\"ppm\":{\"value\":6\},\"ug\":{\"value\":98\}}}",0,0
+
+
+设备名称：Base
+
+产品ID（用户名）：32v2JIcbHo
+
+密码：version=2018-10-31&res=products%2F32v2JIcbHo%2Fdevices%2FBase&et=2536414159&method=md5&sign=fR%2Bcilg4vicluSPFd6Uqyg%3D%3D

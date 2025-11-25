@@ -1,0 +1,5 @@
+*.uvprojx filter=lfs diff=lfs merge=lfs -text
+*.uvoptx filter=lfs diff=lfs merge=lfs -text
+*.uvguix.* filter=lfs diff=lfs merge=lfs -text
+*.dbgconf filter=lfs diff=lfs merge=lfs -text
+RTE_Components.h filter=lfs diff=lfs merge=lfs -text
