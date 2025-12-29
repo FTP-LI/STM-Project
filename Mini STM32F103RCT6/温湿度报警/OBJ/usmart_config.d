@@ -3,7 +3,7 @@
 ..\obj\usmart_config.o: ..\USMART\usmart_str.h
 ..\obj\usmart_config.o: ..\USER\stm32f10x.h
 ..\obj\usmart_config.o: ..\CORE\core_cm3.h
-..\obj\usmart_config.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+..\obj\usmart_config.o: C:\Keil_v5\ARM\ARM_Compiler_5.06u7\Bin\..\include\stdint.h
 ..\obj\usmart_config.o: ..\USER\system_stm32f10x.h
 ..\obj\usmart_config.o: ..\USER\stm32f10x_conf.h
 ..\obj\usmart_config.o: ..\STM32F10x_FWLib\inc\stm32f10x_adc.h
@@ -33,7 +33,7 @@
 ..\obj\usmart_config.o: ..\SYSTEM\delay\delay.h
 ..\obj\usmart_config.o: ..\SYSTEM\sys\sys.h
 ..\obj\usmart_config.o: ..\SYSTEM\usart\usart.h
-..\obj\usmart_config.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+..\obj\usmart_config.o: C:\Keil_v5\ARM\ARM_Compiler_5.06u7\Bin\..\include\stdio.h
 ..\obj\usmart_config.o: ..\FATFS\exfuns\fattester.h
 ..\obj\usmart_config.o: ..\FATFS\src\ff.h
 ..\obj\usmart_config.o: ..\FATFS\src\integer.h

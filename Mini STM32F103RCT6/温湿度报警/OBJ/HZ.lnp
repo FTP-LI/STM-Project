@@ -34,6 +34,6 @@
 "..\obj\fontupd.o"
 "..\obj\text.o"
 --strict --scatter "..\OBJ\HZ.sct"
---summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers
 --list ".\HZ.map" -o ..\OBJ\HZ.axf

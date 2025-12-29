@@ -30,11 +30,11 @@ void BUZZER_Init(void)
  	
  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB, ENABLE);	 //使能PA,PD端口时钟
 	
- GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0;				 //LED0-->PA.8 端口配置
+ GPIO_InitStructure.GPIO_Pin = GPIO_Pin_0;				 //LED0-->PA.0 端口配置
  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP; 		 //推挽输出
  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;		 //IO口速度为50MHz
- GPIO_Init(GPIOA, &GPIO_InitStructure);					 //根据设定参数初始化GPIOA.8
-    GPIO_ResetBits(GPIOA,GPIO_Pin_0);
+ GPIO_Init(GPIOA, &GPIO_InitStructure);					 //根据设定参数初始化GPIOA.0
+ GPIO_ResetBits(GPIOA,GPIO_Pin_0);
     
 } 
  
@@ -76,14 +76,16 @@ void BUZZER_Init(void)
 		LCD_Clear(WHITE);//清屏	       
 	}
 	POINT_COLOR=BLACK;       
-	Show_Str(0,30,200,24,"通信20-2",24,0);
-    Show_Str(0,60,200,24,"李轲 2006030208",24,0);
-    Show_Str(0,100,200,24,"通信20-3",24,0);
-    Show_Str(0,130,200,24,"杨博文2006030321",24,0); 
+	Show_Str(0,30,200,24,"通信22-1",24,0);
+    Show_Str(0,60,200,24,"李浏宇 220603012",24,0);
+    
+    Show_Str(0,120,240,24,"Be Water My Friend",24,0);
+    
+    Show_Str(0,150,240,24,"二食堂重庆鸡公煲好吃",24,0);
     
     POINT_COLOR=RED;
-    Show_Str(0,170,80,24,"温度：",24,0);
-    Show_Str(0,200,80,24,"湿度：",24,0);
+    Show_Str(0,200,80,24,"温度：",24,0);
+    Show_Str(0,230,80,24,"湿度：",24,0);
     
     POINT_COLOR=BLUE;
     
@@ -91,22 +93,34 @@ void BUZZER_Init(void)
     {
     DHT11_REC_Data(); //接收温度和湿度的数据
 		
-        LCD_ShowxNum(60,170,rec_data[2],2,24,0);//温度
-        Show_Str(90,170,24,24,".",24,0);
-        LCD_ShowxNum(100,170,rec_data[3],2,24,0);
-        Show_Str(130,170,40,24,"°C",24,0);
-        LCD_ShowxNum(60,200,rec_data[0],2,24,0);//湿度
+        LCD_ShowxNum(60,200,rec_data[2],2,24,0);//温度
         Show_Str(90,200,24,24,".",24,0);
-        LCD_ShowxNum(100,200,rec_data[1],2,24,0);
-        Show_Str(130,200,24,24,"%",24,0);
-        delay_ms(500);
-        if(rec_data[2]>24&&rec_data[2]<50)
+        LCD_ShowxNum(100,200,rec_data[3],2,24,0);
+        Show_Str(130,200,40,24,"°C",24,0);
+        LCD_ShowxNum(60,230,rec_data[0],2,24,0);//湿度
+        Show_Str(90,230,24,24,".",24,0);
+        LCD_ShowxNum(100,230,rec_data[1],2,24,0);
+        Show_Str(130,230,24,24,"%",24,0);
+        
+        if(rec_data[2]>=30 || rec_data[0] >=60 )
         {
-               GPIO_WriteBit(GPIOA,GPIO_Pin_0,Bit_SET); 
+            GPIO_SetBits(GPIOA,GPIO_Pin_0);
+            delay_ms(100);
+            GPIO_ResetBits(GPIOA,GPIO_Pin_0);
+            delay_ms(100);
+            GPIO_SetBits(GPIOA,GPIO_Pin_0);
+            delay_ms(100);
+            GPIO_ResetBits(GPIOA,GPIO_Pin_0);
+            delay_ms(100);
+            GPIO_SetBits(GPIOA,GPIO_Pin_0);
+            delay_ms(100);
+            GPIO_ResetBits(GPIOA,GPIO_Pin_0);
+            delay_ms(100);
         }
         else{
-            GPIO_WriteBit(GPIOA,GPIO_Pin_0,Bit_RESET);
+            GPIO_ResetBits(GPIOA,GPIO_Pin_0);
         }
     }        
 }
+ 
 

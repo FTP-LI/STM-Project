@@ -27,7 +27,7 @@ void DH11_GPIO_Init_IN(void)
 	
 	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB, ENABLE);
 	
-	GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_IN_FLOATING; //浮空输入
+	GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_IPU; //浮空输入
 	GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_12;
 	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
 	
@@ -59,7 +59,7 @@ void DHT11_Start(void)
 char DHT11_Rec_Byte(void)
 {
 	unsigned char i = 0;
-	unsigned char data;
+	unsigned char data = 0;
 	
 	for(i=0;i<8;i++) //1个数据就是1个字节byte，1个字节byte有8位bit
 	{
@@ -84,7 +84,7 @@ char DHT11_Rec_Byte(void)
 void DHT11_REC_Data(void)
 {
 	unsigned int R_H,R_L,T_H,T_L;
-	unsigned char RH,RL,TH,TL,CHECK;
+	unsigned char CHECK;
 	
 	DHT11_Start(); //主机发送信号
 	dht11_high; //拉高电平
@@ -106,15 +106,13 @@ void DHT11_REC_Data(void)
 		
 		if(R_H + R_L + T_H + T_L == CHECK) //和检验位对比，判断校验接收到的数据是否正确
 		{
-			RH = R_H;
-			RL = R_L;
-			TH = T_H;
-			TL = T_L;
+            rec_data[0] = R_H;
+            rec_data[1] = R_L;
+            rec_data[2] = T_H;
+            rec_data[3] = T_L;
 		}
 	}
-	rec_data[0] = RH;
-	rec_data[1] = RL;
-	rec_data[2] = TH;
-	rec_data[3] = TL;
+    delay_ms(1500);
+
 }
 
